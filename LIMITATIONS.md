@@ -16,6 +16,8 @@ In the pre-registered QRNG study locked in root commit `1dac632`, Arm H4 tested 
 - **AI Transparency:** Analytical derivation, Lean 4.35.0 proof engineering, polyglot verification scripts, and manuscript drafting were AI-assisted (Google Gemini / Antigravity) under sole human direction and audit oversight (Alexander S. Donahue, Independent Researcher, ORCID `0009-0006-8168-9648`).
 - **Open Human Verification:** Independent human line-by-line review of all 12 Lean files and external independent operator replication (`B44`) remain **OPEN**.
 - **Mega-Atlas Boundary:** `0 / 2,000` Mega-Atlas grand problems are retired or claimed (`docs/MEGA_ATLAS_CROSSCHECK.md`). The resolved published conjecture is Conjecture 4.1 of Escobar, Garcia, and Minenkova (`arXiv:2507.18767v1`).
+
+- An earlier public proof of the seven-site Conjecture 4.1 used the cosine-sum criterion on 8 October 2026. This repository gives an independent Lean formalization and explicitly handles real-scaled unreduced spectra. [Earlier proof and commit date](https://github.com/the-omega-institute/trureturing/commit/bce200df7574a9563ae71efba97763ab0bd94c67)
 - **Conflict of Interest & Funding:** The author declares no competing financial or non-financial interests; this is self-funded independent research.
 - **Export-Control Self-Screen:** This repository contains fundamental mathematical research in spectral theory and linear algebra intended for open scientific dissemination and falls within the fundamental research exclusion of 15 CFR 734.8. It contains no cryptographic primitives, weapons/munitions models, or export-controlled hardware designs.
 

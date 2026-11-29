@@ -23,6 +23,8 @@
 
 This repository establishes a complete, machine-checked ten-theorem theory of **Early State Exclusion (ESE)** in one-dimensional $XX$ quantum spin chains realizing **Perfect State Transfer (PST)**—resolving **Conjecture 4.1** of Escobar, Garcia, and Minenkova ([arXiv:2507.18767v1](https://arxiv.org/abs/2507.18767)) in full generality and mapping the exact structural, geometric, and topological frontier across all chain lengths $N$:
 
+An earlier public proof of the seven-site Conjecture 4.1 used the cosine-sum criterion on 8 October 2026. This repository gives an independent Lean formalization and explicitly handles real-scaled unreduced spectra. [Earlier proof at the-omega-institute/trureturing](https://github.com/the-omega-institute/trureturing/commit/bce200df7574a9563ae71efba97763ab0bd94c67)
+
 | Pillar | Headline Result | Epistemic Tag | Lean 4.35.0 / Verification Artifact |
 | :--- | :--- | :--- | :--- |
 | **I (Thms. 1–3)** | Complete $4\times 4, 5\times 5, 6\times 6$ dichotomies & universal even-chain converse ($\forall 2n$) | `[LEAN-6K]` | `dichotomy_{4x4,5x5,6x6}`, `even_hasESE_of_min_ge_three` |
