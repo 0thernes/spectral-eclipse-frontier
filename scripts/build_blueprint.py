@@ -30,7 +30,7 @@ NODES: list[tuple[str, str, str, list[str], str]] = [
     ("TrigBounds", "SpectralEclipse.TrigBounds", "Taylor Bounds, HDeriv2_pos, HDeriv3_neg, Secant Slopes", ["Defs"], "Pillar 0"),
     ("Chains456", "SpectralEclipse.Chains456", "Thms. 1–3: 4×4, 5×5, 6×6 Dichotomies & Universal Even Converse", ["TrigBounds"], "Pillar I"),
     ("Conjecture41", "SpectralEclipse.Conjecture41", "Thm. 4: Conjecture 4.1 (7×7, Reduced & Real-Scaled Unreduced)", ["Chains456"], "Pillar II"),
-    ("RuptureAndPhase", "SpectralEclipse.RuptureAndPhase", "Thm. 5 (8×8), Thm. 7 (11×11 M*=12), Thm. 8 (3R+2 Law)", ["Conjecture41"], "Pillar III/IV"),
+    ("RuptureAndPhase", "SpectralEclipse.RuptureAndPhase", "Thm. 5 (8×8), Thm. 7 (11×11 M*=12), Thm. 8 (scalar ratio asymptotics)", ["Conjecture41"], "Pillar III/IV"),
     ("Critical9x9Certs", "SpectralEclipse.Critical9x9Certs", "20 Exact Univariate & Bivariate Bernstein Positivity Certificates", ["Defs"], "Pillar III"),
     ("Critical9x9", "SpectralEclipse.Critical9x9", "Thm. 6: Critical 9×9 No-ESE Theorem (All 1 < b < c < d)", ["TrigBounds", "Critical9x9Certs"], "Pillar III"),
     ("NonSymmetricFamily", "SpectralEclipse.NonSymmetricFamily", "Thm. 9: Infinite Staggered-Field Complex ESE Family J_{a,b}", ["Defs"], "Pillar V"),

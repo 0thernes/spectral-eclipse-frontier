@@ -2,7 +2,7 @@
 # Project manifest for Build Standard for LLMs v1.2.0.
 standard: "1.2.0"
 name: "spectral-eclipse-frontier"
-description: "Complete Lean 4.35.0 formal proof (572 audited theorems, 6-checker Palomar comparator, 0 sorry, hard zero-error Batteries linter), 8-engine polyglot/quantum cross-verification (AVX2 ASM, C11, C++20, Rust, Zig Q, Eshkol AD, Moonlab 32-dim WASM, QGTL/QRNG), pre-registered QRNG disorder study, and AMS-LaTeX preprint resolving Conjecture 4.1 (arXiv:2507.18767v1) and establishing sharp even/odd rupture thresholds (N=8, N=11 at M*=12), Critical 9x9 No-ESE, universal 3R+2 phase transition, non-symmetric complex J_{a,b}, and QGTL/Mandelstam-Tamm speed limits."
+description: "Complete Lean 4.35.0 formal proof (572 audited theorems, 6-checker Palomar comparator, 0 sorry, hard zero-error Batteries linter), 8-engine polyglot/quantum cross-verification (AVX2 ASM, C11, C++20, Rust, Zig Q, Eshkol AD, Moonlab 32-dim WASM, QGTL/QRNG), pre-registered QRNG disorder study, and AMS-LaTeX preprint resolving Conjecture 4.1 (arXiv:2507.18767v1) and establishing sharp even/odd rupture thresholds (N=8, N=11 at M*=12), Critical 9x9 No-ESE, three asymptotic regimes of an explicit scalar cluster-to-core ratio, non-symmetric complex J_{a,b}, and QGTL/Mandelstam-Tamm speed limits."
 owner: "Alexander S. Donahue (0thernes)"
 year: "2026"
 project_type: research

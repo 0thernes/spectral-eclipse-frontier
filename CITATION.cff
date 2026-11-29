@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-title: "The Spectral Eclipse Frontier: Complete Resolution of Conjecture 4.1, Sharp Even/Odd Rupture Thresholds, Universal 3R+2 Phase Transition, Non-Symmetric Complex Eclipses, and Quantum Geometric Speed Limits"
+title: "Early State Exclusion in Perfect-State-Transfer Spin Chains: A Lean Formalization of the Seven-Site Criterion, Finite-Chain Examples, and Cluster-Ratio Asymptotics"
 message: "If you use this software, Lean 4 formalization, or preprint, please cite it as below."
 type: software
 version: "1.1.0"

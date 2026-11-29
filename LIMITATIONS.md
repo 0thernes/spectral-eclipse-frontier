@@ -2,6 +2,8 @@
 
 ## 1. Formal Proof Boundary vs. Computational & Empirical Scope
 
+With the family parameter N = R + 2r, the substitution r = R + 1 gives N = 3R + 2. The Lean declaration quantifies over the scalar ratio and its parameters. A general dimension threshold for early state exclusion in Jacobi chains remains open, as does the classification of multi-cluster spectra in higher dimensions. The 8- and 11-site witnesses have separate proofs. The 11-site finite onset in the stated family uses the separate Theorem 7.
+
 - **Machine-Checked in Lean 4.35.0 (`[LEAN-6K]`):** Theorems 1–10 (all 12 isolated targets in `lean/Challenge.lean`, 18 non-vacuity witnesses, and 5 adversarial refutations; **572 audited theorem constants** strictly within `[propext, Classical.choice, Quot.sound]`, zero Batteries `runLinter` errors, and a live `sorry`-tamper negative comparator CI gate).
 - **Exact Computational (`[EXACT-COMP]`):** Finite-$M$ critical rupture thresholds for higher Krawtchouk cores $R=4$ ($N=14, M^*=30$) and $R=5$ ($N=17, M^*=78$) are verified by multi-core Rust (`std::thread`), C++20, and SymPy rather than Lean 4 kernel certificates.
 - **Empirical (`[EMPIRICAL]`):** The 4-arm QRNG static-disorder robustness study (`PREREGISTRATION.md`, `DEVIATIONS.md`, `results/qgtl_qrng_analysis.json`) is a finite-sample ($K=30$ paired seeds per arm) empirical simulation under uniform static diagonal disorder $\varepsilon \in [0, 0.10]$ scaled by mean hopping $\bar{b}$. It does not prove analytical disorder thresholds for arbitrary noise models (e.g., off-diagonal coupling jitter or time-dependent dephasing).

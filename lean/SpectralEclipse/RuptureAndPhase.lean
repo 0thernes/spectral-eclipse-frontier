@@ -12,7 +12,7 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 import Mathlib.Tactic
 
 /-!
-# Sharp Rupture Dimensions (`8 × 8` and `11 × 11` at `M* = 12`) and the Universal `3R + 2` Phase Transition
+# Sharp Rupture Dimensions (`8 × 8` and `11 × 11` at `M* = 12`) and the Scalar Cluster-to-Core Ratio
 
 Proves Theorems 5, 7, and 8 of the linked Early State Exclusion (ESE) chain:
   - **Theorem 5 (`even_rupture_8x8`)**: For EVERY integer `m ≥ 1`, the `8 × 8` symmetric PST chain
@@ -23,8 +23,7 @@ Proves Theorems 5, 7, and 8 of the linked Early State Exclusion (ESE) chain:
       * Subcritical (`m ∈ {1, 2, 3, 4, 5}`, `2m ≤ 10`): NO ESE, certified by exact `DEN = 1`
         global rational Sum-of-Squares decompositions of `Q_m(cos t) = P_m(cos t) / (1 + cos t)^5`;
       * Supercritical (`∀ m ≥ 6`, `2m ≥ 12`): `amp11 < 0` at `t₀ = 2π / (4m + 3) ∈ (0, π)`.
-  - **Theorem 8 (`universal_phase_transition_3R_plus_2`)**: Exact `(R, r)` Krawtchouk-core vs.
-    spectral-cluster phase-transition law at `r_crit(R) = R + 1` (`N_crit(R) = 3R + 2`).
+  - **Theorem 8 (`universal_phase_transition_3R_plus_2`)**: Three regimes of the defined scalar ratio and its linear coefficient at `r = R + 1`.
 -/
 
 @[expose] public section
@@ -560,7 +559,7 @@ theorem odd_rupture_11x11_threshold {m : ℕ} (hm : 1 ≤ m) :
   · intro hm6
     exact (odd_rupture_11x11_supercritical hm6).2
 
-/-! ### Theorem 8: Universal `(R, r)` Phase-Transition Law `N_crit(R) = 3R + 2` -/
+/-! ### Theorem 8: Three regimes of the explicit scalar ratio -/
 
 /-- Exact leading cluster-to-core Hochstadt weight ratio for an `R`-eigenvalue equidistant
 Krawtchouk core (`R ≥ 2`) fused with a symmetric `r`-pair unit-spaced cluster at scale `M`:
@@ -594,10 +593,8 @@ theorem cluster_self_gap_sum (r : ℕ) (hr : 1 ≤ r) :
   have hbin : ∑ j ∈ Finset.range (m + 1), Nat.choose m j = 2 ^ m := Nat.sum_range_choose m
   exact_mod_cast hbin
 
-/-- **Theorem 8 (Universal `(R, r)` Krawtchouk-Core vs. Spectral-Cluster Phase-Transition Law)**:
-For EVERY Krawtchouk core size `R ≥ 2` and symmetric `r`-pair cluster (`r ≥ 1`, chain length
-`N = R + 2r`), the exact cluster-to-core asymptotic amplitude ratio `Φ(R, r, M)` satisfies the
-sharp three-regime phase transition at `r_crit(R) = R + 1` (`N_crit(R) = 3R + 2`). -/
+/-- The explicit scalar ratio vanishes for r < R, is constant for r = R, and diverges for r > R.
+The last two conjuncts give the linear coefficient and a numerical identity. -/
 theorem universal_phase_transition_3R_plus_2 {R : ℕ} (hR : 2 ≤ R) :
     (∀ r : ℕ, 1 ≤ r → r < R →
       Tendsto (clusterToCoreRatio R r) atTop (nhds 0)) ∧

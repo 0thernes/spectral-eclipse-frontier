@@ -213,7 +213,7 @@ theorem target_theorem_7_odd_rupture_11x11 {m : ℕ} (hm : 1 ≤ m) :
     HasESEReal (amp11 1 (2 * m : ℕ) (2 * m + 1 : ℕ) (2 * m + 2 : ℕ) (2 * m + 3 : ℕ)) ↔ 6 ≤ m :=
   SpectralEclipse.odd_rupture_11x11_threshold hm
 
-/-- Target 9 (Theorem 8): Universal `(R, r)` Krawtchouk-core vs. spectral-cluster phase transition. -/
+/-- Target 9 (Theorem 8): Three regimes of the explicitly defined scalar cluster-to-core ratio. -/
 theorem target_theorem_8_universal_3R_plus_2 {R : ℕ} (hR : 2 ≤ R) :
     (∀ r : ℕ, 1 ≤ r → r < R →
       Tendsto (clusterToCoreRatio R r) atTop (nhds 0)) ∧

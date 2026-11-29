@@ -186,7 +186,7 @@ def make_fig2_conj41_mechanism() -> None:
 
 
 def make_fig3_universal_3r2() -> None:
-    """Fig 3: Universal (R, r) Phase Transition Map N_crit(R) = 3R + 2."""
+    """Fig 3: Model cluster-to-core ratio across R and r."""
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10.2, 4.0))
 
     # Left panel: (R, r) grid colored by asymptotic phase (Subcritical, Critical, Supercritical)
@@ -231,7 +231,7 @@ def make_fig3_universal_3r2() -> None:
     ax1.set_yticks(rs)
     ax1.set_xlabel(r"Equidistant Krawtchouk core size $R$")
     ax1.set_ylabel(r"Symmetric cluster pair count $r$")
-    ax1.set_title(r"(a) Universal $(R, r)$ Phase Diagram ($N_{\mathrm{crit}} = 3R + 2$ dashed)")
+    ax1.set_title(r"(a) Cluster-to-core ratio ($r = R+1$ dashed)")
 
     # Right panel: Asymptotic weight ratio Phi(R, r, M) vs M for R=3 (core {0, +-1})
     Ms = np.linspace(4.0, 60.0, 300)
@@ -398,7 +398,7 @@ def make_social_preview() -> None:
         "• Resolves Conjecture 4.1 (arXiv:2507.18767v1) completely",
         "• Sharp Ruptures: N_crit(even) = 8 & N_crit(odd) = 11 (M* = 12)",
         "• Critical 9×9 No-ESE Theorem (19 Bernstein certificates)",
-        "• Universal (R, r) Phase Transition: N_crit(R) = 3R + 2",
+        "• Three regimes of the explicit cluster-to-core ratio",
         "• First Infinite Non-Symmetric Complex ESE Family J_{a,b}",
         "• QGTL Metric g_tt = b_0^2, QSL & Exact ESE-ETE Duality",
         "• AVX2 ASM · C11 · C++20 · Rust · Zig · Eshkol · Moonlab · QGTL/QRNG",

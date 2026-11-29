@@ -1,4 +1,4 @@
-# The Spectral Eclipse Frontier
+# Early State Exclusion in Perfect-State-Transfer Spin Chains: A Lean Formalization of the Seven-Site Criterion, Finite-Chain Examples, and Cluster-Ratio Asymptotics
 
 [![CI](https://github.com/0thernes/spectral-eclipse-frontier/actions/workflows/ci.yml/badge.svg)](https://github.com/0thernes/spectral-eclipse-frontier/actions/workflows/ci.yml)
 [![Lean 4 & Palomar 6-Checker](https://github.com/0thernes/spectral-eclipse-frontier/actions/workflows/lean-verify.yml/badge.svg)](https://github.com/0thernes/spectral-eclipse-frontier/actions/workflows/lean-verify.yml)
@@ -23,6 +23,10 @@
 
 This repository establishes a complete, machine-checked ten-theorem theory of **Early State Exclusion (ESE)** in one-dimensional $XX$ quantum spin chains realizing **Perfect State Transfer (PST)**—resolving **Conjecture 4.1** of Escobar, Garcia, and Minenkova ([arXiv:2507.18767v1](https://arxiv.org/abs/2507.18767)) in full generality and mapping the exact structural, geometric, and topological frontier across all chain lengths $N$:
 
+Bailey et al. introduced early state exclusion and constructed even-order examples. Enriquez and Minenkova proved the five-site divisibility criterion (Theorem 2.1). Escobar, Garcia and Minenkova proved two seven-site families (Theorems 3.2 and 3.6) and stated the general criterion as Conjecture 4.1. [Bailey et al.](https://arxiv.org/abs/2411.06047) · [Enriquez and Minenkova](https://arxiv.org/abs/2611.13315) · [Escobar, Garcia and Minenkova](https://arxiv.org/abs/2507.18767)
+
+With the family parameter N = R + 2r, the substitution r = R + 1 gives N = 3R + 2. The Lean declaration quantifies over the scalar ratio and its parameters. A general dimension threshold for early state exclusion in Jacobi chains remains open, as does the classification of multi-cluster spectra in higher dimensions.
+
 An earlier public proof of the seven-site Conjecture 4.1 used the cosine-sum criterion on 8 October 2026. This repository gives an independent Lean formalization and explicitly handles real-scaled unreduced spectra. [Earlier proof at the-omega-institute/trureturing](https://github.com/the-omega-institute/trureturing/commit/bce200df7574a9563ae71efba97763ab0bd94c67)
 
 | Pillar | Headline Result | Epistemic Tag | Lean 4.35.0 / Verification Artifact |
@@ -32,7 +36,7 @@ An earlier public proof of the seven-site Conjecture 4.1 used the cosine-sum cri
 | **III (Thm. 5)** | Sharp even rupture at $N_{\mathrm{crit}}^{\mathrm{even}} = 8$ ($\forall m \ge 1$) | `[LEAN-6K]` | `even_rupture_8x8` |
 | **III (Thm. 6)** | **Critical $9\times 9$ No-ESE Theorem**: $A_9(1,b,c,d;t)>0$ on $[0,\pi)$ for ALL $1<b<c<d$ | `[LEAN-6K]` | `odd_critical_9x9_no_ESE` (+ 19 Bernstein certs) |
 | **III (Thm. 7)** | Sharp odd rupture at $N_{\mathrm{crit}}^{\mathrm{odd}} = 11$: exact threshold $m \ge 6 \iff M^* = 12$ | `[LEAN-6K]` | `odd_rupture_11x11_threshold` |
-| **IV (Thm. 8)** | Universal $(R,r)$ Krawtchouk-core vs. spectral-cluster phase transition at $N_{\mathrm{crit}}(R) = 3R + 2$ | `[LEAN-6K]` | `universal_phase_transition_3R_plus_2` |
+| **IV (Thm. 8)** | Three regimes of the defined scalar ratio $\Phi(R,r,M)$, its coefficient at $r=R+1$, and $3\cdot 2^2=12$ | `[LEAN-6K]` | `universal_phase_transition_3R_plus_2` |
 | **V (Thm. 9)** | First infinite non-symmetric staggered-field $5\times 5$ complex ESE family $J_{a,b}$ ($A(\pi/3)=0\in\C$) | `[LEAN-6K]` | `theorem_9_nonsymmetric_family` |
 | **VI (Thm. 10)** | Exact QGTL metric $g_{tt}=b_0^2$, Mandelstam–Tamm QSL $\tau\ge\pi/(2|b_0|)$, & ESE–ETE duality | `[LEAN-6K]` | `mandelstam_tamm_ese_bound`, `ese_ete_duality` |
 | **Empirical** | Pre-registered 4-arm QRNG static-disorder study ($K=30$ seeds, Holm FWER): H1–H3 SIG, **H4 honest null** | `[EMPIRICAL]` | `PREREGISTRATION.md`, `DEVIATIONS.md`, `results/qgtl_qrng_analysis.json` |

@@ -7,7 +7,7 @@
 
 ## Repository Overview (README.md)
 
-# The Spectral Eclipse Frontier
+# Early State Exclusion in Perfect-State-Transfer Spin Chains: A Lean Formalization of the Seven-Site Criterion, Finite-Chain Examples, and Cluster-Ratio Asymptotics
 
 [![CI](https://github.com/0thernes/spectral-eclipse-frontier/actions/workflows/ci.yml/badge.svg)](https://github.com/0thernes/spectral-eclipse-frontier/actions/workflows/ci.yml)
 [![Lean 4 & Palomar 6-Checker](https://github.com/0thernes/spectral-eclipse-frontier/actions/workflows/lean-verify.yml/badge.svg)](https://github.com/0thernes/spectral-eclipse-frontier/actions/workflows/lean-verify.yml)
@@ -32,6 +32,12 @@
 
 This repository establishes a complete, machine-checked ten-theorem theory of **Early State Exclusion (ESE)** in one-dimensional $XX$ quantum spin chains realizing **Perfect State Transfer (PST)**—resolving **Conjecture 4.1** of Escobar, Garcia, and Minenkova ([arXiv:2507.18767v1](https://arxiv.org/abs/2507.18767)) in full generality and mapping the exact structural, geometric, and topological frontier across all chain lengths $N$:
 
+Bailey et al. introduced early state exclusion and constructed even-order examples. Enriquez and Minenkova proved the five-site divisibility criterion (Theorem 2.1). Escobar, Garcia and Minenkova proved two seven-site families (Theorems 3.2 and 3.6) and stated the general criterion as Conjecture 4.1. [Bailey et al.](https://arxiv.org/abs/2411.06047) · [Enriquez and Minenkova](https://arxiv.org/abs/2611.13315) · [Escobar, Garcia and Minenkova](https://arxiv.org/abs/2507.18767)
+
+With the family parameter N = R + 2r, the substitution r = R + 1 gives N = 3R + 2. The Lean declaration quantifies over the scalar ratio and its parameters. A general dimension threshold for early state exclusion in Jacobi chains remains open, as does the classification of multi-cluster spectra in higher dimensions.
+
+An earlier public proof of the seven-site Conjecture 4.1 used the cosine-sum criterion on 8 October 2026. This repository gives an independent Lean formalization and explicitly handles real-scaled unreduced spectra. [Earlier proof at the-omega-institute/trureturing](https://github.com/the-omega-institute/trureturing/commit/bce200df7574a9563ae71efba97763ab0bd94c67)
+
 | Pillar | Headline Result | Epistemic Tag | Lean 4.35.0 / Verification Artifact |
 | :--- | :--- | :--- | :--- |
 | **I (Thms. 1–3)** | Complete $4\times 4, 5\times 5, 6\times 6$ dichotomies & universal even-chain converse ($\forall 2n$) | `[LEAN-6K]` | `dichotomy_{4x4,5x5,6x6}`, `even_hasESE_of_min_ge_three` |
@@ -39,7 +45,7 @@ This repository establishes a complete, machine-checked ten-theorem theory of **
 | **III (Thm. 5)** | Sharp even rupture at $N_{\mathrm{crit}}^{\mathrm{even}} = 8$ ($\forall m \ge 1$) | `[LEAN-6K]` | `even_rupture_8x8` |
 | **III (Thm. 6)** | **Critical $9\times 9$ No-ESE Theorem**: $A_9(1,b,c,d;t)>0$ on $[0,\pi)$ for ALL $1<b<c<d$ | `[LEAN-6K]` | `odd_critical_9x9_no_ESE` (+ 19 Bernstein certs) |
 | **III (Thm. 7)** | Sharp odd rupture at $N_{\mathrm{crit}}^{\mathrm{odd}} = 11$: exact threshold $m \ge 6 \iff M^* = 12$ | `[LEAN-6K]` | `odd_rupture_11x11_threshold` |
-| **IV (Thm. 8)** | Universal $(R,r)$ Krawtchouk-core vs. spectral-cluster phase transition at $N_{\mathrm{crit}}(R) = 3R + 2$ | `[LEAN-6K]` | `universal_phase_transition_3R_plus_2` |
+| **IV (Thm. 8)** | Three regimes of the defined scalar ratio $\Phi(R,r,M)$, its coefficient at $r=R+1$, and $3\cdot 2^2=12$ | `[LEAN-6K]` | `universal_phase_transition_3R_plus_2` |
 | **V (Thm. 9)** | First infinite non-symmetric staggered-field $5\times 5$ complex ESE family $J_{a,b}$ ($A(\pi/3)=0\in\C$) | `[LEAN-6K]` | `theorem_9_nonsymmetric_family` |
 | **VI (Thm. 10)** | Exact QGTL metric $g_{tt}=b_0^2$, Mandelstam–Tamm QSL $\tau\ge\pi/(2|b_0|)$, & ESE–ETE duality | `[LEAN-6K]` | `mandelstam_tamm_ese_bound`, `ese_ete_duality` |
 | **Empirical** | Pre-registered 4-arm QRNG static-disorder study ($K=30$ seeds, Holm FWER): H1–H3 SIG, **H4 honest null** | `[EMPIRICAL]` | `PREREGISTRATION.md`, `DEVIATIONS.md`, `results/qgtl_qrng_analysis.json` |
@@ -209,7 +215,7 @@ Every scientific, mathematical, and empirical claim in **The Spectral Eclipse Fr
 | **C5** | Sharp even rupture at $N_{\mathrm{crit}}^{\mathrm{even}} = 8$ ($\forall m \ge 1$) | `[LEAN-6K]` | `SpectralEclipse.even_rupture_8x8` | Any integer $m\ge 1$ for which $A_8(1, 4m+3, 4m+5, 4m+7; 2\pi/(4m+5)) \ge 0$. |
 | **C6** | **Critical $9\times 9$ No-ESE Theorem**: $\forall 1<b<c<d$ alternating parity, $A_9(1,b,c,d;t)>0$ on $[0,\pi)$ | `[LEAN-6K]` | `SpectralEclipse.odd_critical_9x9_no_ESE` + 19 Bernstein certs | Any alternating-parity triple $(b,c,d)$ with $1<b<c<d$ and any $t\in[0,\pi)$ with $A_9(1,b,c,d;t)\le 0$. |
 | **C7** | Sharp odd rupture at $N_{\mathrm{crit}}^{\mathrm{odd}} = 11$: $S(m)$ has ESE $\iff m\ge 6$ ($M^*=12$) | `[LEAN-6K]` | `SpectralEclipse.odd_rupture_11x11_threshold` | Any $m\in\{1..5\}$ crossing zero on $(0,\pi)$ or any $m\ge 6$ remaining nonnegative on $(0,\pi)$. |
-| **C8** | Universal $(R,r)$ phase transition at $r_{\mathrm{crit}}(R)=R+1$, $N_{\mathrm{crit}}(R)=3R+2$ | `[LEAN-6K]` | `universal_phase_transition_3R_plus_2`, `cluster_self_gap_sum` | Failure of $\Phi(R,r,M)$ to vanish for $r<R$, stabilize at $2^{-(R-1)}$ for $r=R$, or diverge for $r\ge R+1$. |
+| **C8** | Three regimes of the defined scalar ratio $\Phi(R,r,M)$, its coefficient at $r=R+1$, and $3\cdot 2^2=12$ | `[LEAN-6K]` | `universal_phase_transition_3R_plus_2`, `cluster_self_gap_sum` | Failure of $\Phi(R,r,M)$ to vanish for $r<R$, stabilize at $2^{-(R-1)}$ for $r=R$, or diverge for $r\ge R+1$. |
 | **C9** | Infinite non-symmetric staggered-field $5\times 5$ complex ESE family $J_{a,b}$ | `[LEAN-6K]` | `theorem_9_nonsymmetric_family` | Any odd $a$ ($3\nmid a$) and $b=a+6k+3$ where $J_{a,b}$ fails persymmetry, PST $\psi_4(\pi)=1$, or complex ESE $\psi_0(\pi/3)=0\in\mathbb{C}$. |
 | **C10** | Exact QGTL metric $g_{tt}=b_0^2$, Mandelstam–Tamm QSL $\tau\ge\pi/(2|b_0|)$, & ESE–ETE duality | `[LEAN-6K]` | `jacobi_energy_variance_eq_b0_sq`, `mandelstam_tamm_ese_bound`, `ese_ete_duality` | Any real Jacobi chain with $\mathrm{Var}_{e_0}(J)\ne b_0^2$, any ESE time $\tau < \pi/(2|b_0|)$, or any PST chain breaking $|\psi_{N-1}(T_0-t)|=|\psi_0(t)|$. |
 | **C11** | Finite-$M$ critical thresholds $M^*(4)=30$ ($N=14$), $M^*(5)=78$ ($N=17$) | `[EXACT-COMP]` | `engines/rust/src/main.rs`, `engines/cpp/se_propagator.cpp` | Exact Sturm root count disagreeing with $m=15$ ($N=14$) or $m=39$ ($N=17$). |
@@ -230,6 +236,8 @@ Every scientific, mathematical, and empirical claim in **The Spectral Eclipse Fr
 
 ## 1. Formal Proof Boundary vs. Computational & Empirical Scope
 
+With the family parameter N = R + 2r, the substitution r = R + 1 gives N = 3R + 2. The Lean declaration quantifies over the scalar ratio and its parameters. A general dimension threshold for early state exclusion in Jacobi chains remains open, as does the classification of multi-cluster spectra in higher dimensions. The 8- and 11-site witnesses have separate proofs. The 11-site finite onset in the stated family uses the separate Theorem 7.
+
 - **Machine-Checked in Lean 4.35.0 (`[LEAN-6K]`):** Theorems 1–10 (all 12 isolated targets in `lean/Challenge.lean`, 18 non-vacuity witnesses, and 5 adversarial refutations; **572 audited theorem constants** strictly within `[propext, Classical.choice, Quot.sound]`, zero Batteries `runLinter` errors, and a live `sorry`-tamper negative comparator CI gate).
 - **Exact Computational (`[EXACT-COMP]`):** Finite-$M$ critical rupture thresholds for higher Krawtchouk cores $R=4$ ($N=14, M^*=30$) and $R=5$ ($N=17, M^*=78$) are verified by multi-core Rust (`std::thread`), C++20, and SymPy rather than Lean 4 kernel certificates.
 - **Empirical (`[EMPIRICAL]`):** The 4-arm QRNG static-disorder robustness study (`PREREGISTRATION.md`, `DEVIATIONS.md`, `results/qgtl_qrng_analysis.json`) is a finite-sample ($K=30$ paired seeds per arm) empirical simulation under uniform static diagonal disorder $\varepsilon \in [0, 0.10]$ scaled by mean hopping $\bar{b}$. It does not prove analytical disorder thresholds for arbitrary noise models (e.g., off-diagonal coupling jitter or time-dependent dephasing).
@@ -244,6 +252,8 @@ In the pre-registered QRNG study locked in root commit `1dac632`, Arm H4 tested 
 - **AI Transparency:** Analytical derivation, Lean 4.35.0 proof engineering, polyglot verification scripts, and manuscript drafting were AI-assisted (Google Gemini / Antigravity) under sole human direction and audit oversight (Alexander S. Donahue, Independent Researcher, ORCID `0009-0006-8168-9648`).
 - **Open Human Verification:** Independent human line-by-line review of all 12 Lean files and external independent operator replication (`B44`) remain **OPEN**.
 - **Mega-Atlas Boundary:** `0 / 2,000` Mega-Atlas grand problems are retired or claimed (`docs/MEGA_ATLAS_CROSSCHECK.md`). The resolved published conjecture is Conjecture 4.1 of Escobar, Garcia, and Minenkova (`arXiv:2507.18767v1`).
+
+- An earlier public proof of the seven-site Conjecture 4.1 used the cosine-sum criterion on 8 October 2026. This repository gives an independent Lean formalization and explicitly handles real-scaled unreduced spectra. [Earlier proof and commit date](https://github.com/the-omega-institute/trureturing/commit/bce200df7574a9563ae71efba97763ab0bd94c67)
 - **Conflict of Interest & Funding:** The author declares no competing financial or non-financial interests; this is self-funded independent research.
 - **Export-Control Self-Screen:** This repository contains fundamental mathematical research in spectral theory and linear algebra intended for open scientific dissemination and falls within the fundamental research exclusion of 15 CFR 734.8. It contains no cryptographic primitives, weapons/munitions models, or export-controlled hardware designs.
 
@@ -354,7 +364,7 @@ This document maps every mathematical theorem stated in `paper/main.tex` to its 
 | **Theorem 5 ($8\times 8$ Rupture)** | `even_rupture_8x8` | `target_theorem_5_even_rupture_8x8` | `witness_8x8_rupture_m1` | `refute_even_8x8_naive_divisibility` | $\forall m\ge 1$, explicit witness $t_0=2\pi/(4m+5)$ |
 | **Theorem 6 (Critical $9\times 9$)** | `odd_critical_9x9_no_ESE` | `target_theorem_6_critical_9x9` | `witness_9x9_noESE_1_{2_3_4,20_21_22}` | — | Universal $\forall 1<b<c<d$ alternating parity |
 | **Theorem 7 ($11\times 11$, $M^*=12$)** | `odd_rupture_11x11_threshold` | `target_theorem_7_odd_rupture_11x11` | `witness_11x11_{subcrit_m5,supercrit_m6}` | `refute_odd_11x11_naive_divisibility`, `refute_11x11_threshold_m5` | Exact `↔ (6 ≤ m)` via SOS ($m\le 5$) + deg-8 poly ($m\ge 6$) |
-| **Theorem 8 (Universal $3R+2$)** | `universal_phase_transition_3R_plus_2`, `cluster_self_gap_sum` | `target_theorem_8_universal_3R_plus_2` | `witness_universal_3R_plus_2_R3` | — | Exact asymptotic `Tendsto` + critical bound $\le 1/2$ + exact $R=3 \implies 12$ |
+| **Theorem 8 (scalar cluster-to-core ratio)** | `universal_phase_transition_3R_plus_2`, `cluster_self_gap_sum` | `target_theorem_8_universal_3R_plus_2` | `witness_universal_3R_plus_2_R3` | — | Exact asymptotic `Tendsto` + critical bound $\le 1/2$ + exact $R=3 \implies 12$ |
 | **Theorem 9 (Non-Symmetric $J_{a,b}$)** | `theorem_9_nonsymmetric_family` | `target_theorem_9_nonsymmetric_family` | `witness_J14_staggered_complex_ESE` | `refute_5x5_nonsym_no_ESE_assumption` | Literal $5\times 5$ matrix `stagJacobi`, ODE, PST $\psi_4(\pi)=1$, complex ESE $\psi_0(\pi/3)=0$ |
 | **Theorem 10A (QGTL Metric & QSL)** | `jacobi_energy_variance_eq_b0_sq`, `spectral_variance_eq_b0_sq`, `mandelstam_tamm_ese_bound` | `target_theorem_10a_qsl_and_variance` | `witness_J14_qsl_variance` | `refute_qsl_saturation_for_J14` | Arbitrary dimension $n\ge 2$ & arbitrary discrete spectrum |
 | **Theorem 10B (ESE–ETE Duality)** | `ese_ete_duality` | `target_theorem_10b_ese_ete_duality` | `witness_J14_ese_ete_duality` | — | Exact $\forall t\in\mathbb{R}$ modulus identity (witness at $t=\pi/3$ on $J_{1,4}$) |
@@ -375,7 +385,7 @@ All **52** explicit `#print axioms` declarations (17 primary theorems + 18 non-v
 
 ## 1. Exact Scope & Epistemic Boundary
 
-This repository (**`spectral-eclipse-frontier`**, `v1.1.0`) completely resolves an explicit published open conjecture from the arXiv mathematical-physics literature — **Conjecture 4.1 of Escobar, Garcia, and Minenkova (`arXiv:2507.18767v1`, *"Early State Exclusion in 7-Qubit Spin Chains"*)** — in both reduced integer-spectrum and arbitrary real-scaled unreduced forms, and establishes nine linked theorems on exact Early State Exclusion (ESE) phase transitions, critical dimensions ($N = 8, 9, 11$), the universal $N_{\mathrm{crit}}(R) = 3R + 2$ spectral-cluster law, the infinite non-symmetric staggered-field complex-amplitude family $J_{a,b}$, and exact QGTL / Mandelstam–Tamm quantum speed limits and ESE–ETE duality.
+This repository (**`spectral-eclipse-frontier`**, `v1.1.0`) completely resolves an explicit published open conjecture from the arXiv mathematical-physics literature — **Conjecture 4.1 of Escobar, Garcia, and Minenkova (`arXiv:2507.18767v1`, *"Early State Exclusion in 7-Qubit Spin Chains"*)** — in both reduced integer-spectrum and arbitrary real-scaled unreduced forms, and establishes nine linked theorems on exact Early State Exclusion (ESE) phase transitions, critical dimensions ($N = 8, 9, 11$), the three asymptotic regimes of the scalar cluster-to-core ratio, the infinite non-symmetric staggered-field complex-amplitude family $J_{a,b}$, and exact QGTL / Mandelstam–Tamm quantum speed limits and ESE–ETE duality.
 
 **Zero (`0 / 2,000`) overarching grand problems in the Unsolved Problems Mega-Atlas are retired by this work.**
 
@@ -560,7 +570,7 @@ python scripts/stamp_timestamps.py --verify
 
 # Palomar-compatible formalization metadata & epistemic disclosure
 # Honest AI/human provenance record (NOT a claim of Palomar registration or peer review)
-title: "The Spectral Eclipse Frontier: Complete Resolution of Conjecture 4.1, Sharp Even/Odd Rupture Thresholds, Universal 3R+2 Phase Transition, Non-Symmetric Complex Eclipses, and Quantum Geometric Speed Limits"
+title: "Early State Exclusion in Perfect-State-Transfer Spin Chains: A Lean Formalization of the Seven-Site Criterion, Finite-Chain Examples, and Cluster-Ratio Asymptotics"
 repository: "https://github.com/0thernes/spectral-eclipse-frontier"
 archive_id: "0TH-2026-024"
 software_heritage_swhid_v1_0_0: "swh:1:snp:37fd5b55ad30a2e1cedc2949415bfacf4d5d1efc"
@@ -585,7 +595,7 @@ mathlib_rev: "v4.35.0"
 lake_package_dir: "lean"
 libraries:
   - name: "SpectralEclipse"
-    summary: "Complete Lean 4.35.0 (module-header Palomar spec across all project modules, weak.linter.mathlibStandardSet = true, zero Batteries runLinter errors) proof of Theorems 1–10 on Early State Exclusion (ESE) in 1D quantum spin chains with Perfect State Transfer (PST): complete dichotomies for 4×4, 5×5, 6×6, and 7×7 (resolving Conjecture 4.1 of Escobar-Garcia-Minenkova, arXiv:2507.18767v1, in both reduced and arbitrary real-scaled unreduced forms); sharp even rupture dimension N_crit^even = 8 (Theorem 5); complete Critical 9×9 No-ESE Theorem for all 1 < b < c < d via exact divided differences and 19 bivariate Bernstein certificates (Theorem 6); sharp odd rupture dimension N_crit^odd = 11 with exact integer threshold M* = 12 (m >= 6, Theorem 7); universal (R, r) Krawtchouk-core vs. spectral-cluster phase transition at N_crit(R) = 3R + 2 (Theorem 8); first infinite non-symmetric staggered-field 5×5 Jacobi family J_{a,b} with exact Schrödinger fidelity, PST at pi, and complex ESE at pi/3 (Theorem 9); exact Jacobi energy variance g_{tt} = b_0^2, universal Mandelstam-Tamm QSL tau >= pi / (2 sigma), and exact ESE-ETE time-reversal duality (Theorem 10); 18 NonVacuity witnesses; 5 machine-checked AdversarialTests refutations; 572 audited theorems (52 explicit #print axioms); and 12 isolated Mathlib-only comparator targets replayed in six independent checker runs plus a live sorry-tamper negative comparator CI gate."
+    summary: "Lean 4.35.0 and Mathlib formalization of early state exclusion in perfect-state-transfer spin chains. Escobar, Garcia and Minenkova proved two seven-site families and posed Conjecture 4.1 (arXiv:2507.18767). Enriquez and Minenkova proved the five-site divisibility criterion (arXiv:2611.13315). An earlier public seven-site proof appeared on 8 October 2026 (the-omega-institute/trureturing, commit bce200d). This project gives an independent seven-site proof, finite-chain witnesses and bounds, a staggered-field family and speed-limit results. Theorem 8 proves three asymptotic regimes of an explicitly defined scalar ratio, its linear coefficient at r = R + 1, and the identity 3 × 2² = 12. The expression 3R + 2 follows by substituting r = R + 1 into the family parameter N = R + 2r. A general early-exclusion threshold for arbitrary chains and a classification of higher-dimensional spectra remain open. The release includes 12 comparator targets, supplementary exact computations and a separately labelled empirical study."
 challenge_module: "Challenge"
 solution_module: "Solution"
 comparator_config: "lean/comparator.json"

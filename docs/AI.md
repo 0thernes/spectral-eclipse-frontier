@@ -2,7 +2,7 @@
 # AI-Contribution Statement and Venue Integrity Compliance (`docs/AI.md`)
 
 Repository: **`spectral-eclipse-frontier`** (`0TH-2026-024`, `v1.1.0`)  
-Title: *The Spectral Eclipse Frontier: Complete Lean 4 Resolution of Conjecture 4.1, Sharp Even/Odd Rupture Thresholds, Universal 3R+2 Phase Transitions, Complex Staggered-Field Exclusion, and Exact Quantum Speed Limits*
+Title: *Early State Exclusion in Perfect-State-Transfer Spin Chains: A Lean Formalization of the Seven-Site Criterion, Finite-Chain Examples, and Cluster-Ratio Asymptotics*
 
 Following the Defensible Independent AI-Assisted Research Playbook (v1.3) and current COPE, ICMJE, arXiv, Nature Portfolio, Zenodo, JOSS, and Palomar Registry disclosure norms:
 
