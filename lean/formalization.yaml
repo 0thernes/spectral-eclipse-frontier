@@ -1,114 +1,160 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
 # SPDX-License-Identifier: Apache-2.0
-version: v0.4
-release_version: 1.1.0
+version: "v0.4"
+release_version: "1.1.0"
 project:
-  name: "Early State Exclusion in Perfect-State-Transfer Spin Chains: A Lean Formalization of the Seven-Site Criterion, Finite-Chain Examples, and Cluster-Ratio Asymptotics"
-  description: "Lean 4.35.0 and Mathlib formalization of early state exclusion in perfect-state-transfer spin chains. Escobar, Garcia and Minenkova proved two seven-site families and posed Conjecture 4.1 (arXiv:2507.18767). Enriquez and Minenkova proved the five-site divisibility criterion (arXiv:2611.13315). An earlier public seven-site proof appeared on 8 October 2026 (the-omega-institute/trureturing, commit bce200d). This project gives an independent seven-site proof, finite-chain witnesses and bounds, a staggered-field family and speed-limit results. Theorem 8 proves three asymptotic regimes of an explicitly defined scalar ratio, its linear coefficient at r = R + 1, and the identity 3 × 2² = 12. The expression 3R + 2 follows by substituting r = R + 1 into the family parameter N = R + 2r. A general early-exclusion threshold for arbitrary chains and a classification of higher-dimensional spectra remain open. The release includes 12 comparator targets, supplementary exact computations and a separately labelled empirical study."
+  name: "Early State Exclusion in Perfect-State-Transfer Spin Chains: Lean 4 Formalization of Small-Chain Dichotomies, the Seven-Site Criterion, Finite-Chain Rupture Witnesses, and a Staggered-Field Family"
+  description: >-
+    Lean 4.35.0 and Mathlib formalization of 9 selected Palomar Comparator targets
+    on early state exclusion (ESE) in perfect-state-transfer (PST) Jacobi spin chains:
+    (1) formalizations of prior small-chain dichotomies (4x4, 5x5 divisibility criterion
+    of Enriquez and Minenkova arXiv:2611.13315, and 6x6); (2) an independent formal proof
+    of Conjecture 4.1 of Escobar, Garcia, and Minenkova (arXiv:2507.18767) in both
+    reduced and unreduced seven-site forms (an earlier public seven-site proof appeared
+    on 8 October 2026 in the-omega-institute/trureturing, commit bce200d); (3) explicit
+    even-chain (8x8) and odd-chain (11x11) rupture witnesses and the critical 9x9
+    two-parameter algebraic family; and (4) a non-symmetric staggered-field PST family
+    (Theorem 9). A general early-exclusion threshold for arbitrary chain dimensions N
+    and a full classification of higher-dimensional PST spectra remain open.
   authors:
-  - Alexander Stephen Donahue
+    - name: "Alexander Stephen Donahue"
+      github: "0thernes"
+      orcid: "0009-0006-8168-9648"
   responsible_maintainers:
-  - Alexander Stephen Donahue
-  license: Apache-2.0
-  orcid: 0009-0006-8168-9648
+    - name: "Alexander Stephen Donahue"
+      github: "0thernes"
+      orcid: "0009-0006-8168-9648"
+  license: "Apache-2.0"
+
 classification:
   arxiv:
-  - quant-ph
-  - math-ph
-  - math.SP
-  - cs.LO
+    - "quant-ph"
+    - "math-ph"
+    - "math.SP"
+    - "cs.LO"
   msc2020:
-  - 81P45
-  - 81Q10
-  - 15A18
-  - 47B36
+    - "81P45"
+    - "81Q10"
+    - "15A18"
+    - "47B36"
+
 sources:
-- title: "Early State Exclusion in Perfect-State-Transfer Spin Chains: A Lean Formalization of the Seven-Site Criterion, Finite-Chain Examples, and Cluster-Ratio Asymptotics"
-  authors:
-  - Alexander S. Donahue
-  id: https://github.com/0thernes/spectral-eclipse-frontier
-  type: original-proof
-  relationship: other
-  note: Original Lean 4.35.0 / Mathlib formalization and companion AMS-LaTeX preprint first presented
-    in this repository (Software Heritage baseline swh:1:snp:37fd5b55ad30a2e1cedc2949415bfacf4d5d1efc).
-    No peer review, arXiv ID, or external DOI is claimed prior to confirmed deposit.
-- title: Early State Exclusion in Quantum Spin Chains
-  authors:
-  - L. Escobar
-  - S. R. Garcia
-  - A. Minenkova
-  id: https://arxiv.org/abs/2507.18767
-  type: paper
-  location: Conjecture 4.1 and symmetric PST spin-chain framework
-  relationship: background
-  note: Poses Conjecture 4.1 on 7x7 symmetric PST chains, resolved unconditionally in reduced and unreduced
-    forms by Theorems 4a-4b here.
-related_formalizations: []
+  - title: "Early State Exclusion in Quantum Spin Chains"
+    authors:
+      - "L. Escobar"
+      - "S. R. Garcia"
+      - "A. Minenkova"
+    id: "https://arxiv.org/abs/2507.18767"
+    type: "paper"
+    location: "Small-chain dichotomies (4x4, 6x6), two seven-site families, and Conjecture 4.1"
+    relationship: "formalizes"
+    note: >-
+      Substantive source for the previously proved 4x4 and 6x6 symmetric PST dichotomies
+      and the formulation of Conjecture 4.1 on 7x7 symmetric PST chains, resolved here
+      independently in both reduced and unreduced forms (Theorems 4a-4b).
+  - title: "Early State Exclusion for 5x5 Jacobi Matrices"
+    authors:
+      - "Jasmin G. Enriquez"
+      - "Anastasiia Minenkova"
+    id: "https://arxiv.org/abs/2611.13315"
+    type: "paper"
+    location: "Five-site divisibility criterion"
+    relationship: "formalizes"
+    note: "Substantive source for the previously proved five-site divisibility criterion formalized in Theorem 2."
+  - title: "Early State Exclusion in Perfect-State-Transfer Spin Chains: A Lean Formalization of the Seven-Site Criterion, Finite-Chain Examples, and Staggered-Field Family"
+    authors:
+      - name: "Alexander Stephen Donahue"
+        github: "0thernes"
+        orcid: "0009-0006-8168-9648"
+    id: "https://github.com/0thernes/spectral-eclipse-frontier"
+    type: "preprint"
+    relationship: "other"
+    note: >-
+      Original formalization and preprint presenting the independent 7-site proof,
+      explicit 8x8/9x9/11x11 finite-chain constructions (Theorems 5-7), and the
+      non-symmetric staggered-field family (Theorem 9). No peer review, arXiv ID, or
+      external DOI is claimed prior to confirmed deposit.
+
+related_formalizations:
+  - id: "https://github.com/the-omega-institute/trureturing/commit/bce200d"
+    relationship: "prior-work"
+    note: "Earlier public Lean proof of the seven-site Conjecture 4.1 (8 October 2026); the seven-site proof here was developed independently."
+
 status:
-  scope: 'Complete Lean 4.35.0 / Mathlib v4.35.0 formalization of all 12 isolated Palomar Comparator targets
-    covering Theorems 1-10 (572 exhaustively audited theorems, 18 NonVacuity witnesses, 5 AdversarialTests
-    refutations). Explicitly outside Lean scope: finite-M phase boundary M*(R) for R >= 4 (N >= 14, verified
-    in Rust/C++/SymPy) and the empirical 4-arm QRNG static-disorder study.'
+  scope: >-
+    Complete Lean 4.35.0 / Mathlib v4.35.0 formalization of all 9 selected Palomar
+    Comparator targets (lean/palomar_comparator.json: Theorems 1-7 and Theorem 9),
+    paired with 18 NonVacuity witnesses and 5 AdversarialTests refutations.
+    Known gaps and unresolved open questions outside Lean scope: (1) a general
+    early-exclusion threshold N_crit for arbitrary chain dimensions N and arbitrary
+    spectral clusters remains open; (2) a general classification of higher-dimensional
+    PST spectra and finite-M phase boundaries M*(R) for R >= 4 (N >= 14) remain open;
+    (3) the repository's separate scalar ratio-asymptotic (Theorem 8) and speed-limit
+    identity (Theorems 10a-10b) files, Rust/C++/SymPy numerical checks, and empirical
+    QRNG disorder study are excluded from the Palomar selection.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
-  - propext
-  - Classical.choice
-  - Quot.sound
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
   main_results:
-  - declaration: SpectralEclipse.ComparatorTarget.target_theorem_4_conjecture_4_1
-    file: lean/Solution.lean
-    sorry_count: 0
-    axioms:
-    - propext
-    - Classical.choice
-    - Quot.sound
-    comparator_config: lean/comparator.json
-  - declaration: SpectralEclipse.ComparatorTarget.target_theorem_4_conjecture_4_1_unreduced
-    file: lean/Solution.lean
-    sorry_count: 0
-    axioms:
-    - propext
-    - Classical.choice
-    - Quot.sound
-    comparator_config: lean/comparator.json
-  - declaration: SpectralEclipse.ComparatorTarget.target_theorem_6_critical_9x9
-    file: lean/Solution.lean
-    sorry_count: 0
-    axioms:
-    - propext
-    - Classical.choice
-    - Quot.sound
-    comparator_config: lean/comparator.json
-  - declaration: SpectralEclipse.ComparatorTarget.target_theorem_8_universal_3R_plus_2
-    file: lean/Solution.lean
-    sorry_count: 0
-    axioms:
-    - propext
-    - Classical.choice
-    - Quot.sound
-    comparator_config: lean/comparator.json
-  - declaration: SpectralEclipse.ComparatorTarget.target_theorem_9_nonsymmetric_family
-    file: lean/Solution.lean
-    sorry_count: 0
-    axioms:
-    - propext
-    - Classical.choice
-    - Quot.sound
-    comparator_config: lean/comparator.json
+    - declaration: "SpectralEclipse.ComparatorTarget.target_theorem_1_4x4"
+      file: "lean/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/palomar_comparator.json"
+    - declaration: "SpectralEclipse.ComparatorTarget.target_theorem_2_5x5"
+      file: "lean/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/palomar_comparator.json"
+    - declaration: "SpectralEclipse.ComparatorTarget.target_theorem_3_6x6"
+      file: "lean/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/palomar_comparator.json"
+    - declaration: "SpectralEclipse.ComparatorTarget.target_theorem_4_conjecture_4_1"
+      file: "lean/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/palomar_comparator.json"
+    - declaration: "SpectralEclipse.ComparatorTarget.target_theorem_4_conjecture_4_1_unreduced"
+      file: "lean/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/palomar_comparator.json"
+    - declaration: "SpectralEclipse.ComparatorTarget.target_theorem_5_even_rupture_8x8"
+      file: "lean/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/palomar_comparator.json"
+    - declaration: "SpectralEclipse.ComparatorTarget.target_theorem_6_critical_9x9"
+      file: "lean/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/palomar_comparator.json"
+    - declaration: "SpectralEclipse.ComparatorTarget.target_theorem_7_odd_rupture_11x11"
+      file: "lean/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/palomar_comparator.json"
+    - declaration: "SpectralEclipse.ComparatorTarget.target_theorem_9_nonsymmetric_family"
+      file: "lean/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/palomar_comparator.json"
+
 automation:
   methods:
-  - method: manual
-    notes: Alexander S. Donahue conceived the research extensions, audited statement fidelity against
-      arXiv:2507.18767v1, reviewed all formal boundaries and empirical deviations, and approved release.
-  - method: agent
-    models:
-    - Gemini (Antigravity)
-    framework: Antigravity
-    notes: Assisted with Lean 4.35.0 / Mathlib proof engineering, exact bivariate Bernstein and SOS certificate
-      synthesis, 8-engine polyglot verification, and AMS-LaTeX manuscript preparation under human supervision.
+    - method: "manual"
+      notes: "Alexander S. Donahue conceived the research extensions, audited statement fidelity against arXiv:2507.18767 and arXiv:2611.13315, reviewed all formal boundaries and open questions, and approved release."
+    - method: "agent"
+      models:
+        - "Gemini (Antigravity)"
+      framework: "Antigravity"
+      notes: "Assisted with Lean 4.35.0 / Mathlib proof engineering, exact bivariate Bernstein and SOS certificate synthesis, and polyglot verification under human supervision."
+
 review:
-  status: self-assessed
-  notes: Not externally peer-reviewed. Machine-checked across all 6 independent Lean 4.35.0 proof kernels
-    inside bubblewrap on Ubuntu 24.04 CI (run 46054312867) with hard zero-error Batteries runLinter gate,
-    live negative tamper tests, and 8-engine polyglot differential verification.
+  status: "self-assessed"
+  notes: "Not externally peer-reviewed. Machine-checked across all 6 independent Lean 4.35.0 proof kernels inside bubblewrap on Ubuntu 24.04 CI with zero-error Batteries runLinter gate and live negative tamper tests."
